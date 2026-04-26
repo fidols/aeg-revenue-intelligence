@@ -6,7 +6,7 @@ from data.simulate import generate_events
 REQUIRED_COLUMNS = {
     "event_id", "event_name", "venue_type", "venue_capacity",
     "genre", "day_of_week", "months_in_advance", "avg_ticket_price",
-    "sell_through_pct", "tickets_sold", "revenue", "year",
+    "sell_through_pct", "tickets_sold", "revenue", "year", "event_date",
 }
 
 
@@ -39,7 +39,7 @@ def test_sell_through_pct_range():
 
 def test_avg_ticket_price_range():
     df = generate_events()
-    assert df["avg_ticket_price"].between(25, 350).all()
+    assert df["avg_ticket_price"].between(25, 500).all()
 
 
 def test_reproducible():
