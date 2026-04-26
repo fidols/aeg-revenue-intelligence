@@ -34,10 +34,6 @@ selected_genres = st.sidebar.multiselect("Genre", genres, default=genres)
 selected_venues = st.sidebar.multiselect("Venue Type", venue_types, default=venue_types)
 selected_year = st.sidebar.selectbox("Year", ["All"] + [str(y) for y in years])
 
-st.session_state["selected_genres"] = selected_genres
-st.session_state["selected_venues"] = selected_venues
-st.session_state["selected_year"] = selected_year
-
 filtered = events_df[
     events_df["genre"].isin(selected_genres)
     & events_df["venue_type"].isin(selected_venues)
